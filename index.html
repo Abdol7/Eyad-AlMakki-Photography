@@ -159,22 +159,6 @@
             color: var(--gold);
             cursor: pointer;
         }
-        .lang-switch {
-            margin-right: 20px;
-            background: transparent;
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            border-radius: 20px;
-            padding: 5px 17px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 15px;
-            transition: background var(--transition), color var(--transition);
-        }
-        .lang-switch:hover {
-            background: var(--gold);
-            color: var(--black);
-        }
         /* Hero Section */
         .hero {
             background: linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.28) 45%, rgba(138,109,43,0.32) 100%),
@@ -629,10 +613,6 @@
             .mobile-menu-btn {
                 display: block;
             }
-            .lang-switch {
-                margin-right: 0;
-                margin-bottom: 10px;
-            }
             .hero-content h1 {
                 font-size: 34px;
             }
@@ -707,7 +687,6 @@
                 <img src="https://i.postimg.cc/T1BXkznp/5931660989436727381.jpg" alt="Eyad AlMakki">
                 Almakki<span>Eyad</span>
             </a>
-            <button class="lang-switch" id="langBtn">EN</button>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
                 <i class="fas fa-bars"></i>
             </button>
@@ -963,7 +942,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Eyad AlMakki Photography. جميع الحقوق محفوظة.</p>
+                <p>&copy; 2026 Eyad AlMakki Photography. جميع الحقوق محفوظة.</p>
             </div>
         </div>
     </footer>
@@ -1068,7 +1047,7 @@
                 return;
             }
             // Format date for display
-            const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('ar-SA');
+            const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             // Create WhatsApp message
             let message = `السلام عليكم... 
             الاسم: ${name}
@@ -1146,10 +1125,6 @@
                 document.querySelectorAll('.faq-item').forEach(i => { if(i!==item) i.classList.remove('open'); });
                 item.classList.toggle('open');
             });
-        });
-        // Language Switcher (Demo only - Not functional)
-        document.getElementById('langBtn').addEventListener('click', function() {
-            showToast("English version coming soon...");
         });
     </script>
 </body>
